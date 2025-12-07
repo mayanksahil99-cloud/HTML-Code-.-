@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Based Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input[type="text"] {
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h2>Form Based Event</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" onfocus="focusField()" onblur="blurField()" onchange="valueCharged()" placeholder="Type something">
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function focusField() {
+            console.log("Input field focused.");
+            // You can add visual feedback here, e.g., change border color
+            // event.target.style.borderColor = 'blue'; // Requires passing event to function
+        }
+
+        function blurField() {
+            console.log("Input field blurred.");
+            // You can revert visual feedback here
+            // event.target.style.borderColor = '#ccc'; // Requires passing event to function
+        }
+
+        function valueCharged() {
+            console.log("Input value changed.");
+            // You can access the new value with event.target.value
+            // console.log("New value: " + event.target.value); // Requires passing event to function
+        }
+
+        function submitForm(event) {
+            event.preventDefault(); // Prevents the default form submission behavior (page reload)
+            console.log("Form submitted!");
+            const inputValue = event.target.querySelector('input[type="text"]').value;
+            console.log("Submitted value: " + inputValue);
+            alert("Form submitted with value: " + inputValue);
+            // You can add further actions here, like sending data to a server
+        }
+    </script>
+</body>
+</html>
